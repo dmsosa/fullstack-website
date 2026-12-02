@@ -1,14 +1,14 @@
 import './App.css'
 import { Outlet } from 'react-router'
 import { Footer } from './components/footer/Footer'
-import Navbar from './components/header/Navbar'
+import DsNavbar from './components/header/Navbar'
 
 function App() {
 
   return (
     <>
-      <header>
-        <Navbar />
+      <header id='header' className='header'>
+        <DsNavbar />
       </header>
       <main>
         <Outlet />

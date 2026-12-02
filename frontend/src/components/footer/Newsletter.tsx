@@ -19,7 +19,7 @@ export function Newsletter (props: INewsletterProps) {
     <div>
       <AnimatedHeader lines={["Pienso,", " luego existo."]} size={1}></AnimatedHeader>
       <p>Nuestras historias favoritas, entregadas en tu portfolio de proyectos.</p>
-      <form action="">
+      <form action="" className='form-group'>
         <FormFieldset
         id="newsletter-email"
         type='email'
