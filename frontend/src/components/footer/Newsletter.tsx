@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import AnimatedHeader from '../widgets/AnimatedHeader';
+import AnimatedHeader from '../widgets/Headings';
 import { FormFieldset } from '../form/FormFieldset';
 
 export interface INewsletterProps {

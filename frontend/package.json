@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "node-sass": "sass -w src/scss/:src/assets/css/",
+    "dev": "concurrently \"vite\" \"sass -w src/styles/:src/assets/css/\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -12,6 +13,7 @@
   "dependencies": {
     "bootstrap": "^5.3.9",
     "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
     "react-paginate": "^8.3.0",

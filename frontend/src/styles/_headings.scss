@@ -1,0 +1,48 @@
+.headings-wrapper {
+    position: relative;
+}
+
+.headings-lines-wrapper {
+    position: relative;
+}
+
+.headings-lines-wrapper .line {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    line-height: 1;
+    color: lightslategray;
+    margin: 0;
+    padding: 0;
+}
+
+.headings-lines-wrapper .line span {
+    padding-top: 0em;
+
+    transition: transform 0.4s ease, font-size 0.4s ease;
+}
+
+
+.h1 {
+    font-size: 5rem;
+}
+
+.h2 {
+    font-size: 2.5rem;
+}
+
+.h3 {
+    font-size: 2rem;
+}
+
+.h4 {
+    font-size: 1.75rem;
+}
+
+.h5 {
+    font-size: 1.5rem;
+}
+
+.h6 {
+    font-size: 1.25rem;
+}

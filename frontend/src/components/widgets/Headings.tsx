@@ -7,26 +7,29 @@ const sizes: { [key: number]: string } = {
     6: "h6",
 }
 
-export default function AnimatedHeader({
+export default function Headings({
     top,
     lines,
-    size
+    size,
+    uppercase = false
 }:
 {
     top?: string,
     lines: string[],
-    size: number
+    size: number,
+    uppercase?: boolean
 }
 ) {
     const mapped_size = sizes[size]
+    const textCase = uppercase ? "text-uppercase" : "text-lowercase"
     return (
-        <div className="animated-heading-wrapper">
+        <div className="headings-wrapper">
             {top && 
             <div className="top-heading">
                 {top}
             </div>
             }
-            <div className={`${mapped_size} heading-lines-wrapper`}>
+            <div className={`${textCase} ${mapped_size} headings-lines-wrapper`}>
                 {lines.map((line) => {
                     return (
                     <div key={line} className="line">
