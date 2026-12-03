@@ -1,0 +1,26 @@
+.news-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin: 0 auto;
+    flex: 1 1 100%;
+
+}
+.news-card__content {
+    position: relative;
+    background-color: red;
+}
+.news-card__title {
+    
+}
+.news-card__description {
+    position: relative;
+    background-color: red;
+}
+
+
+.news-card img {
+    display: block;
+    max-width: 4rem;
+}

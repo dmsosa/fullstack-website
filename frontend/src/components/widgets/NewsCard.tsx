@@ -9,25 +9,24 @@ function formatDate(date: string): string {
   if (Number.isNaN(parsedDate.getTime())) {
     return date;
   }
-  return new Intl.DateTimeFormat("es-ES", {
-    day: "numeric",
-    month: "long",
+  return parsedDate.toLocaleString("es-ES", {
+    day: "2-digit",
+    month: "2-digit",
     year: "numeric",
-  }).format(parsedDate);
+  });
 }
 export function NewsCard({ news }: NewsCardProps) {
   return (
-    <article className="news-card">
-      <a className="news-card__link" href={news.url}>
-        <img className="news-card__image" src={news.img} alt={news.title} />
-        <div className="news-card__content">
-          <time className="news-card__date" dateTime={news.date}>
-            {formatDate(news.date)}
-          </time>
-          <h2 className="news-card__title">{news.title}</h2>
-          <p className="news-card__description">{news.description}</p>
-        </div>
-      </a>
+    <article className="news-card hoverable">
+      <a className="news-card__link overlay" href={news.url}></a>
+      <div className="news-card__content">
+        <time className="news-card__date" dateTime={news.date}>
+          {formatDate(news.date)}
+        </time>
+        <h2 className="news-card__title">{news.title}</h2>
+        <p className="news-card__description">{news.description}</p>
+      </div>
+      <img className="news-card__image" src={news.img} alt={news.title} />
     </article>
   );
 }

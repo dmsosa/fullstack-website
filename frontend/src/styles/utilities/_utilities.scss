@@ -1,0 +1,29 @@
+$custom-utilities: (
+    "flex-grow": (
+      property: "flex-grow",
+      class: "flex-grow",
+      responsive: true,
+      values: (0: 0, 1: 1, 2: 2, 3: 3),
+    ),
+    "flex-grow": map-merge(
+        map-get($utilities, "flex-grow"),
+        (
+            values: map-merge(
+            map-get(map-get($utilities, "flex-grow"), "values"),
+            (2: 2, 3: 3))
+        )
+    ),
+    "bg-opacity": (
+      css-var: true,
+      class: bg-opacity,
+      values: (
+        25: .25,
+        50: .5,
+        75: .75,
+        100: 1
+      )
+    )
+);
+
+
+$utilities: map-merge($utilities, $custom-utilities);

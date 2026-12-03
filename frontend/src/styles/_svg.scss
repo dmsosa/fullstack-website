@@ -1,0 +1,39 @@
+
+svg.svg-icon {
+    width: 1em;
+    height: 1em;
+    transition: fill 0.4s ease, stroke 0.4s ease, stroke-width 0.4s ease;
+    path {
+        fill: inherit;
+        stroke: inherit;
+        stroke-width: inherit;
+        transition: d 0.4s ease;
+    }
+}
+
+svg.svg-icon.svg-icon-navbar-toggler {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 1em;
+    stroke-linecap: round;
+    path#l1 {
+        d: path("M 400 100 L 100 100");
+    }
+    path#l2 {
+        d: path("M 399.34 246.683 L 100 249.431");
+    }
+    path#l3 {
+        d: path("M 400.346 400 L 100 398.862");
+    }
+    &:hover {
+        path#l1 {
+            d: path("M 441.587 100 L 89.525 100");
+        }
+        path#l2 {
+            d: path("M 399.34 246.683 L 50.711 246.413");
+        }
+        path#l3 {
+            d: path("M 447.623 400 L 56.33 398.862");
+        }
+    }
+}

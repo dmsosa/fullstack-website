@@ -1,11 +1,13 @@
 import HeroSection from "../components/hero/HeroSection";
+import NewsPagination from "../components/hero/NewsPagination";
+import { newsData } from "../data/news";
 
 function Home() {
 
   return (
     <>
         <HeroSection></HeroSection>
-        {/* <NewsCaroussel></NewsCaroussel> */}
+        <NewsPagination items={newsData}></NewsPagination>
     </>
 );
 }

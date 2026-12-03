@@ -16,7 +16,7 @@ export function Newsletter (props: INewsletterProps) {
         }
     })
   return (
-    <div>
+    <div className='bg-body-tertiary'>
       <AnimatedHeader lines={["Pienso,", " luego existo."]} size={1}></AnimatedHeader>
       <p>Nuestras historias favoritas, entregadas en tu portfolio de proyectos.</p>
       <form action="" className='form-group'>
