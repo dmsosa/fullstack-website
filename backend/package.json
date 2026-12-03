@@ -1,0 +1,27 @@
+{
+  "name": "ft-backend",
+  "version": "1.0.0",
+  "description": "Featured Backend Demonstration, elaborated by _durisosa_",
+  "keywords": [
+    "backend",
+    "typescript",
+    "tutorial",
+    "fullstack"
+  ],
+  "license": "MIT",
+  "author": "Durian Sosa",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
