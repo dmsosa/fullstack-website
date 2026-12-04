@@ -1,13 +1,24 @@
 import HeroSection from "../components/hero/HeroSection";
 import NewsPagination from "../components/hero/NewsPagination";
+import { TextImage } from "../components/widgets/TextImage";
 import { newsData } from "../data/news";
+import register from "../assets/img/seven.webp"
+import encuentranos from "../assets/img/one.webp"
 
 function Home() {
 
   return (
     <>
         <HeroSection></HeroSection>
-        <NewsPagination items={newsData}></NewsPagination>
+        <div className="position-relative mb-3">
+         <TextImage topHeader={"Verificado"} title={"Encuéntranos"} lines={["Encuentra a la socia ideal para tus proyectos audiovisuales", "Nuestra misión es ayudarte."]} img={encuentranos}></TextImage>
+        </div>
+        <div className="position-relative mb-3">
+         <TextImage topHeader={"Verificado"} title={"Hazte socia"} lines={["Descubre proyectos apasionantes para sacar partido a tu arte", "Nuestro programa de asociación te ayudará a sacar tu mejor versión"]} img={register}></TextImage>
+        </div>
+        <div className="container-md">
+          <NewsPagination items={newsData}></NewsPagination>
+        </div>
     </>
 );
 }

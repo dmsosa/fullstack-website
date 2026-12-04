@@ -1,22 +1,44 @@
+.news-carousel__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.news-carousel__item {
+    border-top: solid 0.125rem $gray-700;
+    padding: 0.75rem 1rem;
+    margin: 0 auto;
+    margin-bottom: 0.75rem;
+    &:last-child {
+        margin-bottom: 2rem;
+        border-bottom: solid 0.125rem $gray-700;
+    }
+}
+
 .news-card {
     display: flex;
-    justify-content: space-between;
+    justify-content: start;
     align-items: center;
     position: relative;
-    margin: 0 auto;
+    gap: 2.5rem;
     flex: 1 1 100%;
-
+    padding: 1.75rem 2.75rem;
 }
 .news-card__content {
     position: relative;
-    background-color: red;
 }
 .news-card__title {
-    
+    font-weight: bold;
+}
+.news-card__index {
+    font-weight: bold;
+    position: absolute;
+    top: 1.5rem;
+    bottom: auto;
+    left: 0rem;
 }
 .news-card__description {
-    position: relative;
-    background-color: red;
+    color: $body-secondary-color;
 }
 
 

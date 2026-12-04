@@ -11,17 +11,16 @@ export default function Headings({
     top,
     lines,
     size,
-    uppercase = false
+    clazz = ""
 }:
 {
     top?: string,
     lines: string[],
     size: number,
-    uppercase?: boolean
+    clazz?: string
 }
 ) {
     const mapped_size = sizes[size]
-    const textCase = uppercase ? "text-uppercase" : "text-lowercase"
     return (
         <div className="headings-wrapper">
             {top && 
@@ -29,7 +28,7 @@ export default function Headings({
                 {top}
             </div>
             }
-            <div className={`${textCase} ${mapped_size} headings-lines-wrapper`}>
+            <div className={`${clazz} ${mapped_size} headings-lines-wrapper`}>
                 {lines.map((line) => {
                     return (
                     <div key={line} className="line">

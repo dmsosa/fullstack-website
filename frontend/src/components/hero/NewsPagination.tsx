@@ -17,13 +17,9 @@ export default function NewsPagination({ items = [], itemsPerPage = 2 }: NewsPag
   const visiblePage = Math.min(currentPage, lastPage);
   const startIndex = visiblePage * itemsPerPage;
   const visibleItems = items.slice(startIndex, startIndex + itemsPerPage);
-  
-  const onPageChange = (event: { selected: number }): void => {
-    const { selected } = event;
-    setCurrentPage(selected);
-  }
+
   return (
-    <section className="news-carousel" aria-label="Noticias">
+    <div className="news-carousel px-4 py-2" aria-label="Noticias">
       {visibleItems.length > 0 ? (
         <ul className="news-carousel__list">
           {visibleItems.map((news, index) => (
@@ -31,7 +27,7 @@ export default function NewsPagination({ items = [], itemsPerPage = 2 }: NewsPag
               className="news-carousel__item"
               key={`${news.url}-${startIndex + index}`}
             >
-              <NewsCard news={news} />
+              <NewsCard news={news} index={index}/>
             </li>
           ))}
         </ul>
@@ -61,6 +57,6 @@ export default function NewsPagination({ items = [], itemsPerPage = 2 }: NewsPag
             </Pagination.Next>
         </Pagination>
       )}
-    </section>
+    </div>
   );
 }

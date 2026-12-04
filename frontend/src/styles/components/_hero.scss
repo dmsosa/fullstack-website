@@ -2,7 +2,7 @@
     width: 100vw;
     height: 100vh;
     position: relative;
-    padding: 1.5rem .5rem;
+    padding: 5.75rem 1.25rem;
 }
 
 .hero-main {
@@ -16,8 +16,46 @@
     bottom: 0;
     left: 0;
     right: 0;
-    width: 100%;
-    height: 100%;
     z-index: -1;
+        position: absolute;
+        object-fit: cover;
+        top: 0;
+        bottom: 0;
+        left: auto;
+        right: -50%;
+        height: 100%;
+        width: 100%;
+        z-index: -1;
 }
 
+.hero-text-info {
+    position: absolute;
+    object-fit: cover;
+    top: 2.5rem;
+    left: 1.5rem;
+    bottom: 0;
+    right: 0;
+    z-index: 10000;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media only screen and (min-width: 360px) {
+    .hero-main-img {
+        right: -50%;
+    }
+}
+
+@media only screen and (min-width: 567px) {
+    .hero-main-img {
+        right: -25%;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    .hero-main-img {
+        right: 0%;
+    }
+}
