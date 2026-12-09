@@ -1,0 +1,25 @@
+*[data-lazy-load].loaded {
+    opacity: 1;
+}
+
+*[data-lazy-load] {
+    will-change: opacity;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+*[data-in-viewport="fade"].is-in-viewport {
+    animation-duration: 1.2s;
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    animation-fill-mode: forwards;
+    opacity: 0;
+    animation-name: appear;
+}
+
+@media screen and (min-width: 320px) {
+    *[data-in-viewport="fade"].is-in-viewport {
+        opacity: 1;
+        animation-name: none;
+    }
+}
+

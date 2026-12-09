@@ -41,6 +41,8 @@
 @import "../../node_modules/bootstrap/scss/pagination";
 @import "../../node_modules/bootstrap/scss/placeholders";
 @import "../../node_modules/bootstrap/scss/badge";
+@import "../../node_modules/bootstrap/scss/tables";
+@import "../../node_modules/bootstrap/scss/placeholders";
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 @import "../../node_modules/bootstrap/scss/utilities/api";
@@ -53,6 +55,10 @@
 @import "./components/hero";
 @import "./components/navbar";
 @import "./components/news";
+@import "./animations";
+@import "./keyframes";
+@import "./figure";
+@import "./skeleton";
 
 
 // @import "mixins" as *;

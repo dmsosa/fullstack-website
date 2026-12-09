@@ -12,3 +12,12 @@ export function formatDate(date: Date): string {
     year: "numeric",
   });
 }
+
+export function mockApiCall(): Promise<any> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve({ data: { id: 1, name: "Alice", age: 30 } });
+      // reject(new Error("500 Internal Server Error"));
+    }, 2000);
+  });
+}
