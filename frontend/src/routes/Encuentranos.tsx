@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { mockApiCall } from "../utils";
 import PaginationSkeleton from "../components/skeleton/PaginationSkeleton";
+import PartnerPagination from "../components/cards/PartnerPagination";
+import { sociasDTOData } from "../data/socias";
+import { TextImage } from "../components/widgets/TextImage";
+import { BannerContent } from "../components/widgets/BannerContent";
 
 function Encuentranos() {
   const [loading, setLoading] = useState<boolean>(true);
@@ -25,10 +29,11 @@ function Encuentranos() {
   }, []);
   return (
     <>
-        <section id="encuentranos" className="hero-section section py-5">
-            <div className="position-relative container-fluid">
-                <PaginationSkeleton></PaginationSkeleton>
-                <a className="overlay-tip d-block anchor-wrapper text-decoration-none px-4 py-5 overlay" href="/socias"></a>
+    
+        <section id="encuentranos" className="section py-5">
+            <BannerContent title="Confidencialidad, profesionalidad."></BannerContent>
+            <div className="container container-lg">
+                <PartnerPagination items={sociasDTOData}></PartnerPagination>
             </div>
         </section>
     </>

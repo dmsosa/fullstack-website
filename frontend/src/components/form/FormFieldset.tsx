@@ -18,17 +18,19 @@ export const FormFieldset = forwardRef(
         error,
         type = "text",
         className = "",
+        disabled = false,
         ...register
         } = props;
         return (
-            <fieldset className="form-group">
-                {label && <label htmlFor={id}>{label}</label>}
+            <fieldset className={className} disabled={disabled}>
+                {label && <label htmlFor={id} className="form-label inter">{label}</label>}
                 <input
                 ref={ref}
                 id={id}
                 autoFocus={autoFocus}
                 placeholder={placeholder}
                 type={type}
+                className="form-control inter"
                 {...register}
                 />
                 {error && <span className="text-danger">{error.message}</span>}

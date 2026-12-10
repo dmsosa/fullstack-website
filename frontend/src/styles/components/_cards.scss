@@ -46,3 +46,30 @@
     display: block;
     max-width: 4rem;
 }
+
+.partner-pagination {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: calc(100% + 13.6rem);
+    margin-left: -7rem;
+    .partner-card.card {
+        flex: 1 1 100%;
+        display: flex;
+        flex-direction: column;
+        width: calc(33.33333% - 13.8rem);
+        margin: 0 1.9rem 2.1rem;
+        overflow: hidden;
+    }
+}
+
+// @media only screen and (min-width: 768px) {
+//     .partner-pagination {
+//         .card {
+//             flex: 0 1 auto;
+//             &:nth-of-type(1) {
+//                 flex: 1 1 100%;
+//             }
+//         }
+//     }
+// }

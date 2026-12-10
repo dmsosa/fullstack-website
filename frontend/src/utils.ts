@@ -21,3 +21,8 @@ export function mockApiCall(): Promise<any> {
     }, 2000);
   });
 }
+
+export function truncateText(text: string, maxLength: number = 80): string {
+  if (text.length <= maxLength) return text;
+  return text.substring(0, maxLength).trimEnd() + '...';
+}

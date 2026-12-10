@@ -4,7 +4,7 @@ import { FaBook } from 'react-icons/fa';
 
 export interface BannerContentProps {
   title: string;
-  size: HeadingSize;
+  size?: HeadingSize;
   color?: string;
   img?: string;
   imgCaption?: string;
@@ -13,7 +13,7 @@ export interface BannerContentProps {
 
 export const BannerContent: React.FC<BannerContentProps> = ({
   title,
-  size,
+  size = 1,
   className = '',
   color = "warning",
   img = undefined,
@@ -23,13 +23,13 @@ export const BannerContent: React.FC<BannerContentProps> = ({
     const HeadingTag = `h${size}` as THeadingTag
     return (
         <div className={`container-fluid px-5 py-4 banner ${className} bg-${color} mb-5`}>
-            <div className="d-flex flex-column align-items-center justify-content-center justify-content-md-start">
+            <div className={`d-flex flex-column align-items-center justify-content-center justify-content-md-start ${className}`}>
             <HeadingTag className={`fw-bold h${size} mb-3`}>{title}</HeadingTag>
             <FaBook></FaBook>
             </div>
             {img && 
             <figure className='figure'>
-                <img src={img} alt={`Banner image: ${title}`} className='w-100 d-block figure-img'></img>
+                <img src={img} alt={`Banner image: ${title}`} className='w-100 d-block figure-img rounded-circle'></img>
                 {imgCaption &&<figcaption className='figure-figcaption'>
                     {imgCaption}
                 </figcaption>}

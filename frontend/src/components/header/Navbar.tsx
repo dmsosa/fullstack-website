@@ -1,14 +1,15 @@
 import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import NavbarTogglerSvg from "../widgets/NavbarTogglerSvg";
 import { FaSearch } from "react-icons/fa";
+import { BrandLogo } from "../widgets/BrandLogo";
 
 function DsNavbar() {
 
   return (
     <Navbar expand="lg" className="bg-body-tertiary justify-content-lg-between">
       <Container>
-        <Navbar.Brand href="#home" className="fw-bold fs-1">APPA</Navbar.Brand>
-        <div className="d-flex justify-content-center align-items-center ms-auto me-5">
+        <BrandLogo></BrandLogo>
+        <div className="d-flex justify-content-center align-items-center">
           <Nav.Link href="#home">
             <FaSearch></FaSearch>
           </Nav.Link>
@@ -24,7 +25,7 @@ function DsNavbar() {
             <Nav.Link href="#link">Novedades</Nav.Link>
             <Nav.Link href="#link">Contacto</Nav.Link>
             <Nav.Link href="#home">Quiénes Somos</Nav.Link>
-            <NavDropdown title="Dropdown" id="basic-nav-dropdown">
+            <NavDropdown title="Cuenta" id="basic-nav-dropdown">
               <NavDropdown.Item href="#action/3.3">Ver perfil</NavDropdown.Item>
               <NavDropdown.Item href="#action/3.2">
                 Buscar

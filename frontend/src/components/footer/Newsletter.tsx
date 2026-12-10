@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import AnimatedHeader from '../widgets/Headings';
+import Headings from '../widgets/Headings';
 import { FormFieldset } from '../form/FormFieldset';
 
 export interface INewsletterProps {
@@ -16,11 +16,16 @@ export function Newsletter (props: INewsletterProps) {
         }
     })
   return (
-    <div className='bg-body-tertiary'>
-      <AnimatedHeader lines={["Pienso,", " luego existo."]} size={1}></AnimatedHeader>
-      <p>Nuestras historias favoritas, entregadas en tu portfolio de proyectos.</p>
-      <form action="" className='form-group'>
+    <div className='row pt-5 px-5'>
+      <div className="col-12">
+      <Headings lines={["Pienso,", " luego existo."]} size={2}></Headings>
+      <p>Entérate de todas las novedades que publicamos semanalmente.</p>
+      </div>
+      <div className="col-6">
+
+      <form action="">
         <FormFieldset
+        className='mb-3'
         id="newsletter-email"
         type='email'
         label='Correo electrónico'
@@ -28,11 +33,11 @@ export function Newsletter (props: INewsletterProps) {
         {...register("email")}
         >
         </FormFieldset>
-        <button className="btn btn-info">
+        <button className="btn btn-primary">
             Suscribirse a nuestra newsletter
         </button>
       </form>
-      <p className="body-emphasis text-left">Baja automática después de 60 días de inactividad</p>
+      </div>
     </div>
   );
 }

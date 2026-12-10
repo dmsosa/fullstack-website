@@ -1,4 +1,4 @@
-import NewsPagination from "../components/hero/NewsPagination";
+import NewsPagination from "../components/cards/NewsPagination";
 import { TextImage } from "../components/widgets/TextImage";
 import { newsData } from "../data/news";
 import register from "../assets/img/seven.webp"
@@ -30,7 +30,7 @@ function About() {
                         </thead>
                         <tbody>
                             {
-                                aboutData.workers.map((worker: any) => (
+                                aboutData.workers!.map((worker: any) => (
                                 <tr>
                                     <td>{worker.cargo}</td>
                                     <td>{worker.nombre}</td>

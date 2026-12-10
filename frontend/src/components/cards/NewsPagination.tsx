@@ -3,6 +3,8 @@ import { NewsCard } from "../widgets/NewsCard";
 import type { News } from "../../types/news";
 import { Pagination } from "react-bootstrap";
 import { mockApiCall } from "../../utils";
+import PaginationSkeleton from "../skeleton/PaginationSkeleton";
+import ErrorMessage from "../widgets/ErrorMessage";
 
 type NewsPaginationProps = {
     items: News[],
@@ -38,8 +40,8 @@ export default function NewsPagination({ items = [], itemsPerPage = 2 }: NewsPag
     return () => { cancelled = true; };
   }, []);
 
-  return loading ? <div>loading</div> :
-      error ? <div>Error</div> :
+  return loading ? <PaginationSkeleton></PaginationSkeleton> :
+      error ? <ErrorMessage></ErrorMessage> :
       <div className="news-carousel px-4 py-2" aria-label="Noticias">
       {visibleItems.length > 0 ? (
         <ul className="news-carousel__list">
@@ -56,7 +58,7 @@ export default function NewsPagination({ items = [], itemsPerPage = 2 }: NewsPag
         <p className="news-carousel__empty">No hay noticias disponibles.</p>
       )}
       {pageCount > 1 && (
-        <Pagination>
+        <Pagination className="d-flex justify-content-center align-items-center gap-2">
             <Pagination.Prev
             onClick={() => setCurrentPage((p) => Math.max(p - 1, 0))}
       disabled={visiblePage === 0}>
