@@ -36,7 +36,6 @@ function HeroSection() {
                         </div>
                     </div>
                 </div>
-                <a className="overlay-tip d-block anchor-wrapper text-decoration-none px-4 py-5 overlay" href="/socias"></a>
             </div>
         </section>
     </>

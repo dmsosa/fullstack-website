@@ -1,9 +1,10 @@
 .hoverable {
-    position: relative;
+  z-index: 2;
+  position: relative;
 }
 
 .overlay {
-  z-index: 1000;
+  z-index: 10;
   position: absolute;
   top: 0;
   left: 0;

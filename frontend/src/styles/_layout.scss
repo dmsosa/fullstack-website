@@ -45,8 +45,17 @@ body {
     box-sizing: border-box;
     font-family: "Ancizar Serif", serif;
     font-size: 1.6rem;
+    overflow: hidden scroll;
 }
 
 .dropdown-menu {
   z-index: 100000;
+}
+
+.section {
+  padding-top: calc($header-height + 5rem);
+}
+
+.banner {
+  min-height: 300px;
 }

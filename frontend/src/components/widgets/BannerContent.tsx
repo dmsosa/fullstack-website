@@ -22,8 +22,8 @@ export const BannerContent: React.FC<BannerContentProps> = ({
   
     const HeadingTag = `h${size}` as THeadingTag
     return (
-        <div className={`container-fluid px-5 py-4 banner ${className} bg-${color} mb-5`}>
-            <div className={`d-flex flex-column align-items-center justify-content-center justify-content-md-start ${className}`}>
+        <div className={`container-fluid px-5 pt-4 banner ${className} bg-${color} mb-5`}>
+            <div className={`d-flex flex-column align-items-start justify-content-center align-items-md-center h-100 ${className}`}>
             <HeadingTag className={`fw-bold h${size} mb-3`}>{title}</HeadingTag>
             <FaBook></FaBook>
             </div>

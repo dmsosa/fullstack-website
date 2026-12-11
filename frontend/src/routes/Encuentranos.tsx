@@ -30,7 +30,7 @@ function Encuentranos() {
   return (
     <>
     
-        <section id="encuentranos" className="section py-5">
+        <section id="encuentranos" className="section">
             <BannerContent title="Confidencialidad, profesionalidad."></BannerContent>
             <div className="container container-lg">
                 <PartnerPagination items={sociasDTOData}></PartnerPagination>

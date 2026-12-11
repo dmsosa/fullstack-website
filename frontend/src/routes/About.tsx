@@ -10,7 +10,7 @@ import { BannerContent } from "../components/widgets/BannerContent";
 import { Table } from "react-bootstrap";
 
 function About() {
-    const aboutData = websiteData.routes["about"]
+    const aboutData = websiteData.routesData["about"]
     return (
         <>
             <section id="about" className="section">

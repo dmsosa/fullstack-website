@@ -21,7 +21,7 @@ function Home() {
         <div className="container-md">
           <NewsPagination items={newsData}></NewsPagination>
         </div>
-        <PartnerPagination items={sociasDTOData}></PartnerPagination>
+        {/* <PartnerPagination items={sociasDTOData}></PartnerPagination> */}
     </>
 );
 }

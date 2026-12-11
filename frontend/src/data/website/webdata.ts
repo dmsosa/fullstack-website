@@ -1,11 +1,66 @@
-import logo from "../../assets/img/logo.webp"
+import logo from "../../assets/img/logo.png"
 
-export type TRouteKey =
-  | 'home'
-  | 'about'
-  | 'encuentranos'
-  | 'contact'
-  | 'terms-conditions';
+export type TRoute = {
+  label: string;
+  url: string;
+}
+
+type RouteKey = 
+| "home"
+| "about"
+| "terms-conditions"
+| "contact"
+| "socias"
+
+const navRoutes: TRoute[] = [
+  {
+    label: "Inicio",
+    url: "/"
+  },
+  {
+    label: "Socias",
+    url: "/socias"
+  },
+  {
+    label: "Quiénes somos",
+    url: "/quienes-somos"
+  },
+  {
+    label: "Contacto",
+    url: "/contacto"
+  },
+
+]
+
+const guestRoutes: TRoute[] = [
+  {
+    label: "Iniciar Sesión",
+    url: "/acceso"
+  },
+  {
+    label: "Registrarse",
+    url: "/registro"
+  },
+]
+
+const userRoutes: TRoute[] = [
+  {
+    label: "Perfil",
+    url: "/perfil"
+  },
+  {
+    label: "Cerrar Sesión",
+    url: "/cerrar-sesión"
+  },
+]
+
+const footerRoutes = [
+  {
+    label: "Términos y Condiciones",
+    url: "/terms-conditions"
+  },
+]
+
 
 export interface TWorker {
   cargo: string;
@@ -33,8 +88,12 @@ export interface TWebsiteData {
   title: string;
   brand_name: string;
   brand_logo: string;
-  route_names: TRouteKey[];
-  routes: Record<TRouteKey, TRouteData>;
+  route_names: RouteKey[];
+  routesData: Record<RouteKey, TRouteData>;
+  navRoutes: TRoute[];
+  guestRoutes: TRoute[];
+  userRoutes: TRoute[];
+  footerRoutes: TRoute[];
 }
 
 const workers: TWorker[] = [
@@ -168,10 +227,14 @@ export const websiteData: TWebsiteData = {
   brand_name: 'APPA',
   brand_logo: logo,
   route_names: ['home', 'about'],
-  routes: {
-    home: homeData,
-    about: aboutData,
-    encuentranos: {
+  navRoutes,
+  guestRoutes,
+  userRoutes,
+  footerRoutes,
+  routesData: {
+    'home': homeData,
+    'about': aboutData,
+    'socias': {
       routeName: 'Encuéntranos (directorio de socias)',
       heroTitle: 'Directorio de Socias',
       paragraphs: [
@@ -181,7 +244,7 @@ export const websiteData: TWebsiteData = {
       ],
     },
 
-    contact: {
+    'contact': {
       routeName: 'Contacto',
       heroTitle: 'Hablemos de cine y colaboración',
       paragraphs: [
