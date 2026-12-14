@@ -1,13 +1,16 @@
+import { Link } from "react-router";
+import { websiteData } from "../../data/website";
 import CurrentTime from "../widgets/CurrentTime";
 import Headings from "../widgets/Headings";
 
 function HeroSection() {
+  const home = websiteData.routesData.home;
 
   return (
     <>
         <section id="hero" className="hero-section section py-5">
             <div className="hero-text-info">
-                <span className="text-uppercase">Una nueva perspectiva</span>
+                <span className="text-uppercase">{home.heroTagline}</span>
                 <CurrentTime></CurrentTime>
             </div>
             <div className="position-relative container-fluid d-flex flex-column flex-md-row justify-content-end align-items-end h-100 py-5">
@@ -15,25 +18,23 @@ function HeroSection() {
                     <div className="hero-text col col-12 col-md-6 shadow-md">
                         <Headings
                         clazz="shadow-md text-light"
-                        lines={["Encuentra a la", "socia ideal para", "tu arte."]}
+                        lines={home.heroLines ?? []}
                         size={1}
                         >
                         </Headings>
                         <Headings
-                        lines={[
-                            "Nuestros pensamientos artísticos reflejan",
-                            "la realidad de nuestra sociedad, nosotros nos ocupamos de",
-                            "llevarlos a su mejor versión."
-                        ]}
+                        lines={home.heroSubtitleLines ?? []}
                         size={3}
                         clazz="text-lightshadow-md mb-5"
                         >
                         </Headings>
-                        <div className="d-flex align-items-center justify-content-end px-4">
-                        <button className="btn btn-primary fs-1">
-                            Comenzar
-                        </button>
-                        </div>
+                        {home.callToAction && (
+                          <div className="d-flex align-items-center justify-content-end px-4">
+                            <Link to={home.callToAction.url} className="btn btn-primary fs-1">
+                                {home.callToAction.label}
+                            </Link>
+                          </div>
+                        )}
                     </div>
                 </div>
             </div>

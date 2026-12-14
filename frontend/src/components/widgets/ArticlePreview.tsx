@@ -6,17 +6,6 @@ type NewsCardProps = {
   index?: number;
 };
 
-function formatDate(date: string): string {
-  const parsedDate = new Date(date);
-  if (Number.isNaN(parsedDate.getTime())) {
-    return date;
-  }
-  return parsedDate.toLocaleString("es-ES", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-}
 export default function ArticlePreview({ news, index = 1 }: NewsCardProps) {
   return (
     <article className="news-card hoverable">

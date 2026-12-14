@@ -2,14 +2,11 @@ import { useForm } from 'react-hook-form';
 import Headings from '../widgets/Headings';
 import { FormFieldset } from '../form/FormFieldset';
 
-export interface INewsletterProps {
-}
-
 type NewsletterFormType = {
     email: string
 }
 
-export function Newsletter (props: INewsletterProps) {
+export function Newsletter () {
     const { register } = useForm<NewsletterFormType>({
         defaultValues: {
             email: ""

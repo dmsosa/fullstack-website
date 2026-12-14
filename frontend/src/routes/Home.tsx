@@ -1,27 +1,48 @@
 import HeroSection from "../components/hero/HeroSection";
-import NewsPagination from "../components/cards/NewsPagination";
 import { TextImage } from "../components/widgets/TextImage";
-import { newsData } from "../data/news";
-import register from "../assets/img/seven.webp"
-import encuentranos from "../assets/img/one.webp"
+import { Banner } from "../components/widgets/Banner";
 import PartnerPagination from "../components/cards/PartnerPagination";
 import { sociasDTOData } from "../data/socias";
+import { websiteData } from "../data/website";
 
 function Home() {
+  const home = websiteData.routesData.home;
+  const [primaryHighlight, ...secondaryHighlights] = home.highlights ?? [];
 
   return (
     <>
-        <HeroSection></HeroSection>
-        <div className="position-relative mb-3">
-          <TextImage topHeader={"Verificado"} title={"Encuéntranos"} lines={["Encuentra a la socia ideal para tus proyectos audiovisuales", "Nuestra misión es ayudarte."]} img={encuentranos}></TextImage>
+        <HeroSection />
+        {primaryHighlight && (
+          <div className="position-relative mb-3">
+            <TextImage
+              topHeader={primaryHighlight.topHeader}
+              title={primaryHighlight.title}
+              lines={primaryHighlight.lines}
+              img={primaryHighlight.image}
+              action={primaryHighlight.action}
+            />
+          </div>
+        )}
+        <div className="container container-lg">
+          <Banner
+            variant="section"
+            eyebrow="Directorio"
+            title="Perfiles destacados"
+            lead="Una muestra del directorio de socias. Encuentra el perfil que encaje con tu próximo proyecto."
+          ></Banner>
+          <PartnerPagination items={sociasDTOData}></PartnerPagination>
         </div>
-        <div className="position-relative mb-3">
-         <TextImage topHeader={"Verificado"} title={"Hazte socia"} lines={["Descubre proyectos apasionantes para sacar partido a tu arte", "Nuestro programa de asociación te ayudará a sacar tu mejor versión"]} img={register}></TextImage>
-        </div>
-        <div className="container-md">
-          <NewsPagination items={newsData}></NewsPagination>
-        </div>
-        {/* <PartnerPagination items={sociasDTOData}></PartnerPagination> */}
+        {secondaryHighlights.map((highlight) => (
+          <div key={highlight.title} className="position-relative mb-3">
+            <TextImage
+              topHeader={highlight.topHeader}
+              title={highlight.title}
+              lines={highlight.lines}
+              img={highlight.image}
+              action={highlight.action}
+            />
+          </div>
+        ))}
     </>
 );
 }

@@ -1,12 +1,12 @@
+// Works from ANY component depth
 const imageModules = import.meta.glob<string>(
-  '../assets/img/socias/*.{webp,png,jpg,jpeg}',
+  '/src/assets/img/socias/*.{webp,png,jpg,jpeg}',
   { eager: true, import: 'default' }
 );
 
-// 2. Helper to look up an image by filename
 const getSociaImage = (filename: string): string => {
-  const path = `../assets/img/socias/${filename}`;
-  return imageModules[path] ?? '../assets/img/socias/placeholder.webp';
+  const path = `/src/assets/img/socias/${filename}`;
+  return imageModules[path] ?? '/src/assets/img/socias/placeholder.webp';
 };
 
 export interface TSocia {

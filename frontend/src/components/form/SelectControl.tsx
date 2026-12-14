@@ -28,7 +28,7 @@ function SelectControlInner<T extends string | number = string>(
         ...register
     } = props;
     return (
-        <fieldset disabled={disabled}>
+        <fieldset disabled={disabled} className={className}>
             {label && <label htmlFor={id} className="form-label">{label}</label>}
             <select
             ref={ref}
@@ -37,8 +37,13 @@ function SelectControlInner<T extends string | number = string>(
             className="form-control"
             {...register}
             >
+                {placeholder && (
+                    <option value="" disabled>
+                        {placeholder}
+                    </option>
+                )}
                 {options.map((opt) => (
-                    <option key={String(opt.value)} value={opt.label}>{opt.label}</option>
+                    <option key={String(opt.value)} value={opt.value}>{opt.label}</option>
                 ))}
             </select>
             {error && <span className="text-danger">{error.message}</span>}

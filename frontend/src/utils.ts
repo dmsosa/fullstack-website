@@ -13,8 +13,8 @@ export function formatDate(date: Date): string {
   });
 }
 
-export function mockApiCall(): Promise<any> {
-  return new Promise((resolve, reject) => {
+export function mockApiCall(): Promise<{ data: { id: number; name: string; age: number } }> {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve({ data: { id: 1, name: "Alice", age: 30 } });
       // reject(new Error("500 Internal Server Error"));

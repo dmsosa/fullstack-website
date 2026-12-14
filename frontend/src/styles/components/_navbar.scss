@@ -14,27 +14,3 @@ header.header {
     }
 }
 
-.navbar-menu:not(.show) {
-    max-height: 0;
-    visibility: hidden;
-    display: none;
-}
-
-.navbar-menu {
-    position: absolute;
-    top: 100%;
-    width: 100%;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 100vh;
-    max-height: 100vh;
-    z-index: 1025;
-    transition: all 1s ease;
-}
-
-@media only screen and (min-width: 768px) {
-    .navbar-menu {
-        display: none;
-    }
-}

@@ -1,20 +1,14 @@
-import { useForm } from 'react-hook-form';
-import AnimatedHeader from '../widgets/Headings';
-import { FormFieldset } from '../form/FormFieldset';
-import { Newsletter } from './Newsletter';
-import { Navbar } from 'react-bootstrap';
-import { SocialIconsList } from '../widgets/SocialIconsList';
 import { Link } from 'react-router';
+import { Newsletter } from './Newsletter';
+import { SocialIconsList } from '../widgets/SocialIconsList';
 import { BrandLogo } from '../widgets/BrandLogo';
+import { websiteData } from '../../data/website';
 
-export interface IFooterProps {
-}
+export function Footer () {
+  const { footerRoutes } = websiteData;
+  const firstColumn = footerRoutes.slice(0, 3);
+  const secondColumn = footerRoutes.slice(3);
 
-type FooterFormType = {
-    email: string
-}
-
-export function Footer (props: IFooterProps) {
   return (
     <footer id="footer" className="bg-dark text-light container-fluid footer-section p-5">
         <Newsletter></Newsletter>
@@ -26,16 +20,20 @@ export function Footer (props: IFooterProps) {
             </div>
             <div className="col-md-3">
                 <ul className="list-unstyled mt-5 px-2 py-1 justify-content-center justify-content-md-center align-items-center align-items-md-start d-flex flex-md-column flex-row gap-2">
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/'}>Inicio</Link></li>
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/socias'}>Encuéntranos</Link></li>
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/contacto'}>Contacto</Link></li>
+                    {firstColumn.map((route) => (
+                        <li className="nav-item" key={route.url}>
+                            <Link className="nav-link fw-bold inter" to={route.url}>{route.label}</Link>
+                        </li>
+                    ))}
                 </ul>
             </div>
             <div className="col-md-3">
                 <ul className="list-unstyled mt-5 px-2 py-1 justify-content-center justify-content-md-center align-items-center align-items-md-start d-flex flex-md-column flex-row gap-2">
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/'}>Noticias</Link></li>
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/socias'}>Quiénes Somos</Link></li>
-                    <li className="nav-item"><Link className="nav-link fw-bold inter" to={'/contacto'}>Términos y condiciones</Link></li>
+                    {secondColumn.map((route) => (
+                        <li className="nav-item" key={route.url}>
+                            <Link className="nav-link fw-bold inter" to={route.url}>{route.label}</Link>
+                        </li>
+                    ))}
                 </ul>
             </div>
             <hr className='w-50 mx-auto my-4'/>

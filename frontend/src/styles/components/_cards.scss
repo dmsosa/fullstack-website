@@ -47,29 +47,81 @@
     max-width: 4rem;
 }
 
-.partner-pagination {
+.partner-card.card {
+    flex: 1 1 100%;
     display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    width: calc(100% + 13.6rem);
-    margin-left: -7rem;
-    .partner-card.card {
-        flex: 1 1 100%;
-        display: flex;
-        flex-direction: column;
-        width: calc(33.33333% - 13.8rem);
-        margin: 0 1.9rem 2.1rem;
-        overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 1.9rem 2.1rem;
+    overflow: hidden;
+}
+
+.card-img-figure {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    &:hover {
+        &::after {
+            transform: scaleX(3.5);
+        }
+        &::before {
+            opacity: 0.35;
+        }
     }
 }
 
-// @media only screen and (min-width: 768px) {
-//     .partner-pagination {
-//         .card {
-//             flex: 0 1 auto;
-//             &:nth-of-type(1) {
-//                 flex: 1 1 100%;
-//             }
-//         }
-//     }
-// }
+.card-img-figure::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    transition: opacity .3s linear;
+    opacity: 0;
+    background-color: #2b2b2b;
+    z-index: 1;
+    will-change: opacity;
+}
+.card-img-figure::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5.45%;
+    height: 100%;
+    transition: transform .3s cubic-bezier(.785, .135, .15, .86);
+    transform: scaleX(0);
+    transform-origin: left;
+    background-color: $primary;
+    z-index: 2;
+}
+
+.card-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+@media only screen and (min-width: 576px) {
+    .partner-card.card {
+        flex: 1 1 30%;
+    }
+    .card-img-figure {
+        position: relative;
+        height: 300px;
+    }
+
+}
+
+@media only screen and (min-width: 768px) {
+    .partner-card.card.featured {
+        flex: 1 1 60%;
+    }
+    .card-img-figure {
+        position: relative;
+        height: 350px;
+    }
+}

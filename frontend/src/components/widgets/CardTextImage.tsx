@@ -6,8 +6,8 @@ export interface TextImageProps {
   title: string;
   subtitle: string;
   topHeader?: string;
-  imgStyles?: Record<string, any>;
-  contentStyles?: Record<string, any>;
+  imgStyles?: React.CSSProperties;
+  contentStyles?: React.CSSProperties;
 }
 
 export const TextImage: React.FC<TextImageProps> = ({

@@ -16,3 +16,5 @@ Prisma
 PostgreSQL
 Supabase
 Zod + JWT -> httpOnly cookies.
+
+# Ça que j'ai fait dans les jours derniers est ce essayé de fare une navbar avec ReactBootstrap qui utilise une Modal, pas seulement une navbar. J'ai aussi essayé de comprendre la navigation page du site.

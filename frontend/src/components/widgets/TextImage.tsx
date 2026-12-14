@@ -1,5 +1,11 @@
 import React from 'react';
-import { Card, Row, Col, Badge } from 'react-bootstrap';
+import { Row, Col, Badge } from 'react-bootstrap';
+import { Link } from 'react-router';
+
+export interface TextImageAction {
+  label: string;
+  url: string;
+}
 
 export interface TextImageProps {
   img: string;
@@ -8,6 +14,7 @@ export interface TextImageProps {
   topHeader?: string;
   imgClass?: string;
   contentClass?: string;
+  action?: TextImageAction;
 }
 
 export const TextImage: React.FC<TextImageProps> = ({
@@ -17,6 +24,7 @@ export const TextImage: React.FC<TextImageProps> = ({
   topHeader,
   imgClass = "",
   contentClass = "",
+  action,
 }) => {
   return (
     <>
@@ -51,10 +59,17 @@ export const TextImage: React.FC<TextImageProps> = ({
             {lines.map((line) => (
               <p key={line} className='text-body-emphasis'>{line}</p>
             ))}
+            {action && (
+              <Link
+                to={action.url}
+                className="btn btn-outline-primary align-self-start mt-2"
+              >
+                {action.label}
+              </Link>
+            )}
           </div>
         </Col>
       </Row>
     </>
-
   );
 };

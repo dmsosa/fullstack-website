@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PartnerCard } from "./PartnerCard";
 import { Pagination } from "react-bootstrap";
-import { mockApiCall } from "../../utils";
-import PaginationSkeleton from "../skeleton/PaginationSkeleton";
-import ErrorMessage from "../widgets/ErrorMessage";
 import type { SociaDTO } from "../../data/socias";
 
 type PartnerPaginationProps = {
@@ -19,34 +16,13 @@ export default function PartnerPagination({ items = [], itemsPerPage = 6 }: Part
   const visiblePage = Math.min(currentPage, lastPage);
   const startIndex = visiblePage * itemsPerPage;
   const visibleItems = items.slice(startIndex, startIndex + itemsPerPage);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    setLoading(true);
-    mockApiCall()
-      .then(() => {
-        console.log("Completed mock api call");
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, []);
-
-  return loading ? <PaginationSkeleton></PaginationSkeleton> :
-      error ? <ErrorMessage></ErrorMessage> :
-      <div className="container container-lg" aria-label="Socias">
-        <div className="partner-pagination mb-5 justify-content-center align-items-center d-flex flex-wrap gap-3">
+  return (
+      <div aria-label="Socias">
+        <div className="partner-pagination mb-5 justify-content-start align-items-center d-flex flex-wrap gap-2">
             {
-                visibleItems.length > 0 ? visibleItems.map((item) => (
-                    <PartnerCard key={item.id} partner={item}></PartnerCard>
+                visibleItems.length > 0 ? visibleItems.map((item, idx) => (
+                    <PartnerCard key={item.id} partner={item} index={idx}></PartnerCard>
                 ))
                 :
                 <p className="text-center fw-bold">No hay socias disponibles.</p>
@@ -70,10 +46,11 @@ export default function PartnerPagination({ items = [], itemsPerPage = 6 }: Part
                 ))}
             <Pagination.Next
             onClick={() => setCurrentPage((p) => Math.min(p + 1, lastPage))}
-      disabled={visiblePage === 0}>
+      disabled={visiblePage === lastPage}>
                 Siguiente
             </Pagination.Next>
         </Pagination>
       )}
-    </div>
+      </div>
+  );
 }

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import type { HeadingSize, THeadingTag } from '../../types/common';
 import { FaBook } from 'react-icons/fa';
 

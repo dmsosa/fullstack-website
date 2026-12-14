@@ -1,75 +1,77 @@
-import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
-import NavbarTogglerSvg from "../widgets/NavbarTogglerSvg";
+import { Container, Nav, Navbar, NavDropdown, Offcanvas } from "react-bootstrap";
+import { Link, NavLink } from "react-router";
 import { FaSearch } from "react-icons/fa";
+import NavbarTogglerSvg from "../widgets/NavbarTogglerSvg";
 import { BrandLogo } from "../widgets/BrandLogo";
 import type { TRoute } from "../../data/website/webdata";
-import { Link } from "react-router";
 
-function DsNavbar({
-  routes,
-  showMenu,
-  onToggle
-} : { routes: TRoute[], showMenu: boolean, onToggle: React.MouseEventHandler<HTMLButtonElement> }) {
+type DsNavbarProps = {
+  routes: TRoute[];
+  guestRoutes: TRoute[];
+  showMenu: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+};
 
+function DsNavbar({ routes, guestRoutes, showMenu, onToggle, onNavigate }: DsNavbarProps) {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary justify-content-lg-between">
+    <Navbar
+      expand="lg"
+      expanded={showMenu}
+      onToggle={onToggle}
+      className="bg-body-tertiary h-100"
+    >
       <Container>
         <BrandLogo></BrandLogo>
-        <div className="d-flex justify-content-between align-items-center">
-          <Nav.Link href="#home" className="me-3">
+
+        <Navbar.Offcanvas
+          id="main-navbar"
+          aria-labelledby="main-navbar-label"
+          placement="end"
+          className="bg-body-tertiary"
+        >
+          <Offcanvas.Header closeButton>
+            <Offcanvas.Title id="main-navbar-label">
+              <BrandLogo showImg={true}></BrandLogo>
+            </Offcanvas.Title>
+          </Offcanvas.Header>
+          <Offcanvas.Body>
+            <Nav className="ms-auto px-md-4 py-md-5">
+              {routes.map((route) => (
+                <NavLink
+                  key={route.url}
+                  to={route.url}
+                  end={route.url === "/"}
+                  className="nav-link"
+                  onClick={onNavigate}
+                >
+                  {route.label}
+                </NavLink>
+              ))}
+              <NavDropdown title="Cuenta" id="account-dropdown" align="end">
+                {guestRoutes.map((route) => (
+                  <NavDropdown.Item key={route.url} as="div" className="p-0">
+                    <Link to={route.url} className="dropdown-item" onClick={onNavigate}>
+                      {route.label}
+                    </Link>
+                  </NavDropdown.Item>
+                ))}
+              </NavDropdown>
+            </Nav>
+          </Offcanvas.Body>
+        </Navbar.Offcanvas>
+
+        <div className="d-flex align-items-center order-lg-3">
+          <Link to="/socias" className="nav-link me-3" aria-label="Buscar socias">
             <FaSearch></FaSearch>
-          </Nav.Link>
-          <button
-            type="button"
-            aria-label="toggle navigation menu"
-            className="navbar-toggler"
-            onClick={onToggle}>
+          </Link>
+          <Navbar.Toggle aria-controls="main-navbar" aria-label="Abrir menú">
             <NavbarTogglerSvg></NavbarTogglerSvg>
-          </button>
-          <Navbar.Collapse>
-            <Nav className="me-auto px-md-4 py-md-5">
-              {routes.map((r) => (
-                <Nav.Item>
-                  <Link className="nav-link" to={r.url} key={r.label}>{r.label}</Link>
-                </Nav.Item>
-              ))}
-              <NavDropdown title="Cuenta" id="basic-nav-dropdown">
-                <NavDropdown.Item href="#action/3.3">Ver perfil</NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.2">
-                  Buscar
-                </NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.1">Editar Perfil</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item href="#action/3.4" className="text-danger">
-                  Cerrar sesión
-                </NavDropdown.Item>
-              </NavDropdown>
-            </Nav>
-          </Navbar.Collapse>
-          <div className={`navbar-menu bg-body-tertiary text-body ${showMenu && "show"}`}>
-            <Nav className="me-auto px-md-4 py-md-5">
-              {routes.map((r) => (
-                <Nav.Item>
-                  <Link className="nav-link" to={r.url} key={r.label}>{r.label}</Link>
-                </Nav.Item>
-              ))}
-              <NavDropdown title="Cuenta" id="basic-nav-dropdown">
-                <NavDropdown.Item href="#action/3.3">Ver perfil</NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.2">
-                  Buscar
-                </NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.1">Editar Perfil</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item href="#action/3.4" className="text-danger">
-                  Cerrar sesión
-                </NavDropdown.Item>
-              </NavDropdown>
-            </Nav>
-          </div>
+          </Navbar.Toggle>
         </div>
       </Container>
     </Navbar>
-);
+  );
 }
 
 export default DsNavbar;
